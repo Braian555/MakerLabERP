@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MakerLabERP.Api", "MakerLabERP.Api\MakerLabERP.Api.csproj", "{98095621-39F1-49A3-A183-4A5BDB3ACB79}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "MakerLabERP.Api.IntegrationTests", "MakerLabERP.Api.IntegrationTests\MakerLabERP.Api.IntegrationTests.csproj", "{42FE1ECA-298E-4287-B060-FE11DBCED7CD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{98095621-39F1-49A3-A183-4A5BDB3ACB79}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{98095621-39F1-49A3-A183-4A5BDB3ACB79}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{98095621-39F1-49A3-A183-4A5BDB3ACB79}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{98095621-39F1-49A3-A183-4A5BDB3ACB79}.Release|Any CPU.Build.0 = Release|Any CPU
+		{42FE1ECA-298E-4287-B060-FE11DBCED7CD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{42FE1ECA-298E-4287-B060-FE11DBCED7CD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{42FE1ECA-298E-4287-B060-FE11DBCED7CD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{42FE1ECA-298E-4287-B060-FE11DBCED7CD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal
