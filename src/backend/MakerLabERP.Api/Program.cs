@@ -2,6 +2,7 @@ using FluentValidation;
 using MakerLabERP.Api.Common.Data;
 using MakerLabERP.Api.Features.Inventory;
 using MakerLabERP.Api.Features.PrintJobs;
+using MakerLabERP.Api.Features.ProductionOrders;
 using Microsoft.EntityFrameworkCore;
 using System.Reflection;
 
@@ -29,6 +30,10 @@ if (app.Environment.IsDevelopment())
 app.UseHttpsRedirection();
 
 CreateFilament.MapEndpoint(app);
+GetFilaments.MapEndpoint(app);
+DeleteFilament.MapEndpoint(app);  
+
 CreatePrintJob.MapEndpoint(app);
+CreateProductionOrder.MapEndpoint(app);
 
 app.Run();

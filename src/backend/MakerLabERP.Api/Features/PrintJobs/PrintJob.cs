@@ -1,9 +1,10 @@
+using MakerLabERP.Api.Common.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace MakerLabERP.Api.Features.PrintJobs;
 
-public class PrintJob
+public class PrintJob : ISoftDeletable
 {
     public Guid Id { get; private set; }
     public string Title { get; private set; } = string.Empty;
@@ -14,6 +15,7 @@ public class PrintJob
     public decimal FilamentCost { get; private set; }
     public decimal MachineCost { get; private set; }
     public decimal TotalCost { get; private set; }
+    public bool IsDeleted { get; set; }
 
 #pragma warning disable CS8618
     private PrintJob() { }
@@ -33,6 +35,7 @@ public class PrintJob
         WeightUsedInGrams = weightUsedInGrams;
         PrintDuration = printDuration;
         MachineHourlyRate = machineHourlyRate;
+        IsDeleted = false;
 
         CalculateCosts(filamentCostPerGram);
     }
@@ -40,9 +43,7 @@ public class PrintJob
     private void CalculateCosts(decimal filamentCostPerGram)
     {
         FilamentCost = WeightUsedInGrams * filamentCostPerGram;
-    
         MachineCost = (decimal)PrintDuration.TotalHours * MachineHourlyRate;
-        
         TotalCost = FilamentCost + MachineCost;
     }
 }
@@ -62,7 +63,8 @@ public class PrintJobConfiguration : IEntityTypeConfiguration<PrintJob>
         builder.Property(p => p.MachineCost).HasPrecision(10, 4);
         builder.Property(p => p.TotalCost).HasPrecision(10, 4);
         
-    
         builder.HasIndex(p => p.FilamentId);
+
+        builder.HasQueryFilter(p => !p.IsDeleted);
     }
 }

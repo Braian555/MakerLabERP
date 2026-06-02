@@ -1,9 +1,10 @@
+using MakerLabERP.Api.Common.Domain;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace MakerLabERP.Api.Features.Inventory;
 
-public class Filament
+public class Filament : ISoftDeletable
 {
     public Guid Id { get; private set; }
     public string Name { get; private set; } = string.Empty;
@@ -11,6 +12,7 @@ public class Filament
     public string MaterialType { get; private set; } = string.Empty;
     public decimal WeightInGrams { get; private set; }
     public decimal CostPerGram { get; private set; }
+    public bool IsDeleted { get; set; }
 
 #pragma warning disable CS8618
     private Filament() { } 
@@ -24,6 +26,7 @@ public class Filament
         MaterialType = materialType;
         WeightInGrams = weightInGrams;
         CostPerGram = costPerGram;
+        IsDeleted = false;
     }
 }
 
@@ -40,5 +43,7 @@ public class FilamentConfiguration : IEntityTypeConfiguration<Filament>
         builder.Property(f => f.CostPerGram).HasPrecision(10, 4); 
         
         builder.HasIndex(f => f.MaterialType);
+
+        builder.HasQueryFilter(f => !f.IsDeleted);
     }
 }
