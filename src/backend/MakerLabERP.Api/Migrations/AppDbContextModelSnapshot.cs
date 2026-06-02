@@ -56,6 +56,50 @@ namespace MakerLabERP.Api.Migrations
 
                     b.ToTable("Filaments", (string)null);
                 });
+
+            modelBuilder.Entity("MakerLabERP.Api.Features.PrintJobs.PrintJob", b =>
+                {
+                    b.Property<Guid>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("FilamentCost")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)");
+
+                    b.Property<Guid>("FilamentId")
+                        .HasColumnType("uuid");
+
+                    b.Property<decimal>("MachineCost")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)");
+
+                    b.Property<decimal>("MachineHourlyRate")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)");
+
+                    b.Property<TimeSpan>("PrintDuration")
+                        .HasColumnType("interval");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<decimal>("TotalCost")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)");
+
+                    b.Property<decimal>("WeightUsedInGrams")
+                        .HasPrecision(10, 4)
+                        .HasColumnType("numeric(10,4)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("FilamentId");
+
+                    b.ToTable("PrintJobs", (string)null);
+                });
 #pragma warning restore 612, 618
         }
     }
